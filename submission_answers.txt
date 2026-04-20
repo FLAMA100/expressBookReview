@@ -1,0 +1,151 @@
+IBM Full-Stack Developer Capstone — Express Book Review
+Final Project Submission Answers
+=========================================================
+
+QUESTION 1 — githubrepo
+--------------------------
+Command:
+curl -X GET "https://api.github.com/repos/FLAMA100/expressBookReview"
+
+Output: (Run after pushing to GitHub — should show "fork": true and
+"parent": { "full_name": "ibm-developer-skills-network/expressBookReview" })
+
+
+QUESTION 2 — getallbooks
+--------------------------
+Command:
+curl -s http://localhost:5000/customer/
+
+Output:
+{
+    "1": { "author": "Chinua Achebe", "title": "Things Fall Apart", "reviews": {} },
+    "2": { "author": "Hans Christian Andersen", "title": "Fairy tales", "reviews": {} },
+    "3": { "author": "Dante Alighieri", "title": "The Divine Comedy", "reviews": {} },
+    "4": { "author": "Unknown", "title": "The Epic Of Gilgamesh", "reviews": {} },
+    "5": { "author": "Unknown", "title": "The Book Of Job", "reviews": {} },
+    "6": { "author": "Unknown", "title": "One Thousand and One Nights", "reviews": {} },
+    "7": { "author": "Unknown", "title": "Njal's Saga", "reviews": {} },
+    "8": { "author": "Jane Austen", "title": "Pride and Prejudice", "reviews": {} },
+    "9": { "author": "Honoré de Balzac", "title": "Le Père Goriot", "reviews": {} },
+    "10": { "author": "Samuel Beckett", "title": "Molloy, Malone Dies, The Unnamable, the trilogy", "reviews": {} }
+}
+HTTP Status: 200
+
+
+QUESTION 3 — getbooksbyISBN
+------------------------------
+Command:
+curl -s http://localhost:5000/customer/isbn/1
+
+Output:
+{
+    "author": "Chinua Achebe",
+    "title": "Things Fall Apart",
+    "reviews": {}
+}
+HTTP Status: 200
+
+
+QUESTION 4 — getbooksbyauthor
+--------------------------------
+Command:
+curl -s "http://localhost:5000/customer/author/Jane%20Austen"
+
+Output:
+{
+    "8": {
+        "author": "Jane Austen",
+        "title": "Pride and Prejudice",
+        "reviews": {}
+    }
+}
+HTTP Status: 200
+
+
+QUESTION 5 — getbooksbytitle
+-------------------------------
+Command:
+curl -s "http://localhost:5000/customer/title/Pride"
+
+Output:
+{
+    "8": {
+        "author": "Jane Austen",
+        "title": "Pride and Prejudice",
+        "reviews": {}
+    }
+}
+HTTP Status: 200
+
+
+QUESTION 6 — getbookreview
+-----------------------------
+Command:
+curl -s http://localhost:5000/customer/review/1
+
+Output:
+{}
+HTTP Status: 200
+
+
+QUESTION 7 — register
+------------------------
+Command:
+curl -s -X POST http://localhost:5000/customer/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"ndi_user","password":"pass123"}'
+
+Output:
+{
+    "message": "User successfully registered. Now you can login."
+}
+HTTP Status: 201
+
+
+QUESTION 8 — login
+--------------------
+Command:
+curl -s -c cookies.txt -X POST http://localhost:5000/customer/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"ndi_user","password":"pass123"}'
+
+Output:
+{
+    "message": "User successfully logged in.",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5kaV91c2VyIiwiaWF0IjoxNzc2NjMxNTQ3LCJleHAiOjE3NzY2MzUxNDd9.wjc0IibGSGVmrwBX-K6kHODBP1ce1_yL35IRvrpu28M"
+}
+HTTP Status: 200
+
+
+QUESTION 9 — reviewadded
+---------------------------
+Command:
+curl -s -b cookies.txt -X PUT \
+  "http://localhost:5000/customer/auth/review/1?review=An%20amazing%20classic%20that%20everyone%20should%20read"
+
+Output:
+{
+    "message": "Review for ISBN 1 successfully added/updated.",
+    "reviews": {
+        "ndi_user": "An amazing classic that everyone should read"
+    }
+}
+HTTP Status: 200
+
+
+QUESTION 10 — deletereview
+----------------------------
+Command:
+curl -s -b cookies.txt -X DELETE \
+  "http://localhost:5000/customer/auth/review/1"
+
+Output:
+{
+    "message": "Review for ISBN 1 by user 'ndi_user' successfully deleted."
+}
+HTTP Status: 200
+
+
+QUESTION 11 — general.js GitHub URL
+--------------------------------------
+https://github.com/FLAMA100/expressBookReview/blob/main/router/general.js
